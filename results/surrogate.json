@@ -66,8 +66,8 @@
   },
   "window_map": {
     "n_points": 36381,
-    "surrogate_s": 0.337,
-    "simulation_s": 39.7,
+    "surrogate_s": 0.513,
+    "simulation_s": 48.2,
     "map_rmse": 0.0075847872945771595,
     "pass_fail_agreement": 0.9988180643742612
   }

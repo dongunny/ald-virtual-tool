@@ -1,4 +1,4 @@
-"""run_all.py — 전체 분석을 순서대로 다시 실행한다 (2코어 노트북 기준 10분 안팎).
+"""run_all.py — 전체 분석을 순서대로 다시 실행한다 (2코어 노트북 기준 25분 안팎).
 
     python run_all.py            # 전부
     python run_all.py 0 1 2      # 일부 단계만
@@ -15,7 +15,11 @@ STEPS = {
     "3": ("vt3_surrogate", "대리모델"),
     "4": ("vt4_montecarlo", "장비 변동 몬테카를로"),
     "5": ("vt5_fdc", "이상 감지와 원인 추정"),
-    "6": ("make_summary", "요약표 만들기"),
+    "6": ("vt7_purge", "펄스·퍼지 함께 정하기 (기생 CVD)"),
+    "7": ("vt8_trace_faults", "센서 파형, 갑작스런·동시 고장"),
+    "8": ("vt9_r2r_pm", "R2R 자동 보정과 PM 정책"),
+    "9": ("make_summary", "요약표 만들기"),
+    "10": ("web.build_simulator", "웹 시뮬레이터 만들기 (docs/index.html)"),
 }
 
 

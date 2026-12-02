@@ -1,0 +1,323 @@
+{
+  "note": "모델 기반 가상 데이터 (실측 아님)",
+  "recipe": {
+    "p_Pa": 20.0,
+    "t_ms": 225.90338605489652
+  },
+  "onset": 200,
+  "lambda": 0.1,
+  "sampling": [
+    {
+      "fs_Hz": 10000,
+      "open_err_sd_ms": 0.03381748694789523,
+      "open_err_bias_ms": -0.004481391976855503,
+      "width_err_sd_ms": 0.24699215254722195,
+      "area_err_sd_rel": 9.139143165580143e-05,
+      "detect_ramp_median": 14.0,
+      "detect_ramp_missed": 0,
+      "detect_step10_median": 1.0,
+      "detect_step10_missed": 0
+    },
+    {
+      "fs_Hz": 2000,
+      "open_err_sd_ms": 0.03321175636527993,
+      "open_err_bias_ms": -0.002819107041416339,
+      "width_err_sd_ms": 0.307202838537992,
+      "area_err_sd_rel": 0.00020256174268949408,
+      "detect_ramp_median": 14.5,
+      "detect_ramp_missed": 0,
+      "detect_step10_median": 1.0,
+      "detect_step10_missed": 0
+    },
+    {
+      "fs_Hz": 1000,
+      "open_err_sd_ms": 0.034764389352560494,
+      "open_err_bias_ms": 0.0026557773094952114,
+      "width_err_sd_ms": 0.30810098526653834,
+      "area_err_sd_rel": 0.0002911727080794828,
+      "detect_ramp_median": 14.5,
+      "detect_ramp_missed": 0,
+      "detect_step10_median": 1.0,
+      "detect_step10_missed": 0
+    },
+    {
+      "fs_Hz": 500,
+      "open_err_sd_ms": 0.03831499957748062,
+      "open_err_bias_ms": 0.014493716831694809,
+      "width_err_sd_ms": 0.3101568844689725,
+      "area_err_sd_rel": 0.00041408983974342115,
+      "detect_ramp_median": 14.5,
+      "detect_ramp_missed": 0,
+      "detect_step10_median": 1.0,
+      "detect_step10_missed": 0
+    },
+    {
+      "fs_Hz": 200,
+      "open_err_sd_ms": 0.3826061863910267,
+      "open_err_bias_ms": -0.3066529395737962,
+      "width_err_sd_ms": 0.517897561602333,
+      "area_err_sd_rel": 0.0007460955385594251,
+      "detect_ramp_median": 15.5,
+      "detect_ramp_missed": 0,
+      "detect_step10_median": 1.0,
+      "detect_step10_missed": 0
+    },
+    {
+      "fs_Hz": 100,
+      "open_err_sd_ms": 1.3406798077206359,
+      "open_err_bias_ms": -1.6163802790509205,
+      "width_err_sd_ms": 1.2362178699863422,
+      "area_err_sd_rel": 0.0013027506002083777,
+      "detect_ramp_median": 23.0,
+      "detect_ramp_missed": 2,
+      "detect_step10_median": 1.0,
+      "detect_step10_missed": 2
+    },
+    {
+      "fs_Hz": 50,
+      "open_err_sd_ms": 4.240454278435075,
+      "open_err_bias_ms": -1.4691126297174892,
+      "width_err_sd_ms": 4.083796938716207,
+      "area_err_sd_rel": 0.005502052891695203,
+      "detect_ramp_median": 95.0,
+      "detect_ramp_missed": 0,
+      "detect_step10_median": 6.5,
+      "detect_step10_missed": 0
+    }
+  ],
+  "fingerprints_per_unit_severity": {
+    "valve": {
+      "valve_open_ms": 82.506,
+      "pulse_width_ms": -57.049,
+      "pulse_peak_Pa": 0.043,
+      "pulse_area_Pa_s": -27.133,
+      "chamber_P_Pa": 0.045,
+      "apc_pos_pct": 0.021,
+      "canister_T_C": 0.036,
+      "carrier_sccm": -0.012,
+      "heater_T_C": 0.009,
+      "heater_pwr_pct": 0.023
+    },
+    "source": {
+      "valve_open_ms": -0.02,
+      "pulse_width_ms": -0.001,
+      "pulse_peak_Pa": -34.28,
+      "pulse_area_Pa_s": -30.018,
+      "chamber_P_Pa": -0.018,
+      "apc_pos_pct": 0.04,
+      "canister_T_C": -0.009,
+      "carrier_sccm": 0.06,
+      "heater_T_C": 0.068,
+      "heater_pwr_pct": 0.065
+    },
+    "gauge": {
+      "valve_open_ms": 0.046,
+      "pulse_width_ms": -0.054,
+      "pulse_peak_Pa": -34.23,
+      "pulse_area_Pa_s": -29.994,
+      "chamber_P_Pa": 0.039,
+      "apc_pos_pct": 58.986,
+      "canister_T_C": 0.059,
+      "carrier_sccm": -0.024,
+      "heater_T_C": -0.022,
+      "heater_pwr_pct": -0.024
+    },
+    "pump": {
+      "valve_open_ms": 0.008,
+      "pulse_width_ms": -0.018,
+      "pulse_peak_Pa": 0.059,
+      "pulse_area_Pa_s": 0.017,
+      "chamber_P_Pa": 0.002,
+      "apc_pos_pct": 58.94,
+      "canister_T_C": 0.009,
+      "carrier_sccm": -0.056,
+      "heater_T_C": -0.014,
+      "heater_pwr_pct": -0.048
+    }
+  },
+  "scenarios": {
+    "valve_step": {
+      "label": "밸브 고착 (+40 ms 계단)",
+      "first_fail_median": 1.5,
+      "runs_with_fail": 20,
+      "detect_shewhart_median": 1.0,
+      "detect_ewma_median": 1.0,
+      "detect_mewma_median": 1.0,
+      "detect_shewhart_missed": 2,
+      "detect_ewma_missed": 0,
+      "detect_mewma_missed": 0
+    },
+    "valve+gauge": {
+      "label": "밸브 지연 + 게이지 드리프트",
+      "first_fail_median": 234.5,
+      "runs_with_fail": 20,
+      "detect_shewhart_median": 56.5,
+      "detect_ewma_median": 30.5,
+      "detect_mewma_median": 26.0,
+      "detect_shewhart_missed": 0,
+      "detect_ewma_missed": 0,
+      "detect_mewma_missed": 0
+    },
+    "source+pump": {
+      "label": "소스 고갈 + 펌프 저하",
+      "first_fail_median": 392.0,
+      "runs_with_fail": 20,
+      "detect_shewhart_median": 88.0,
+      "detect_ewma_median": 48.0,
+      "detect_mewma_median": 37.0,
+      "detect_shewhart_missed": 0,
+      "detect_ewma_missed": 0,
+      "detect_mewma_missed": 1
+    }
+  },
+  "decomposition": {
+    "base": {
+      "valve_step": {
+        "gauge": {
+          "est": 0.00012469581165933924,
+          "est_sd": 0.0003127856975012734,
+          "true": 0.0
+        },
+        "pump": {
+          "est": 0.0008311206479210801,
+          "est_sd": 0.0013523465027262234,
+          "true": 0.0
+        },
+        "source": {
+          "est": 0.0011004145743463548,
+          "est_sd": 0.0017120771883505051,
+          "true": 0.0
+        },
+        "valve": {
+          "est": 0.6669680691220373,
+          "est_sd": 0.002910044196379567,
+          "true": 0.6666666666666669
+        }
+      },
+      "valve+gauge": {
+        "gauge": {
+          "est": 0.39140588967604634,
+          "est_sd": 0.0013845358752424168,
+          "true": 0.4690237797246558
+        },
+        "pump": {
+          "est": 0.0,
+          "est_sd": 0.0,
+          "true": 0.0
+        },
+        "source": {
+          "est": 0.052571514873569425,
+          "est_sd": 0.0024598045891956726,
+          "true": 0.0
+        },
+        "valve": {
+          "est": 0.4662053349666924,
+          "est_sd": 0.0021711251938069864,
+          "true": 0.4690237797246558
+        }
+      },
+      "source+pump": {
+        "gauge": {
+          "est": 0.11650137414968431,
+          "est_sd": 0.18261715523046798,
+          "true": 0.0
+        },
+        "pump": {
+          "est": 0.27519712088740256,
+          "est_sd": 0.18288612823268646,
+          "true": 0.4690237797246558
+        },
+        "source": {
+          "est": 0.3521841976655142,
+          "est_sd": 0.18348641421354156,
+          "true": 0.4690237797246558
+        },
+        "valve": {
+          "est": 0.0004000891292316951,
+          "est_sd": 0.0005563537225710092,
+          "true": 0.0
+        }
+      }
+    },
+    "plus_ref": {
+      "valve_step": {
+        "gauge": {
+          "est": 0.0004225512745248466,
+          "est_sd": 0.0006883244405943567,
+          "true": 0.0
+        },
+        "pump": {
+          "est": 0.0006160118557898643,
+          "est_sd": 0.0010550187395254502,
+          "true": 0.0
+        },
+        "source": {
+          "est": 0.0008732864271021199,
+          "est_sd": 0.0011487486152230995,
+          "true": 0.0
+        },
+        "valve": {
+          "est": 0.6669626579123195,
+          "est_sd": 0.0029112664601662484,
+          "true": 0.6666666666666669
+        }
+      },
+      "valve+gauge": {
+        "gauge": {
+          "est": 0.4372562182876371,
+          "est_sd": 0.0010068429812143895,
+          "true": 0.4690237797246558
+        },
+        "pump": {
+          "est": 0.0,
+          "est_sd": 0.0,
+          "true": 0.0
+        },
+        "source": {
+          "est": 0.006724265393481754,
+          "est_sd": 0.0023261518860896676,
+          "true": 0.0
+        },
+        "valve": {
+          "est": 0.4661602966893076,
+          "est_sd": 0.0021713966542127976,
+          "true": 0.4690237797246558
+        }
+      },
+      "source+pump": {
+        "gauge": {
+          "est": 0.0003145479770931902,
+          "est_sd": 0.0005650549853285085,
+          "true": 0.0
+        },
+        "pump": {
+          "est": 0.3913966099560883,
+          "est_sd": 0.0015844129306048366,
+          "true": 0.4690237797246558
+        },
+        "source": {
+          "est": 0.46835911519844436,
+          "est_sd": 0.0023513464633053436,
+          "true": 0.4690237797246558
+        },
+        "valve": {
+          "est": 0.0004491543596501036,
+          "est_sd": 0.0005973973556967084,
+          "true": 0.0
+        }
+      }
+    }
+  },
+  "identified_rate": {
+    "base": {
+      "source+pump": 0.7,
+      "valve+gauge": 1.0,
+      "valve_step": 1.0
+    },
+    "plus_ref": {
+      "source+pump": 1.0,
+      "valve+gauge": 1.0,
+      "valve_step": 1.0
+    }
+  }
+}

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALD 가상 장비 시뮬레이터</title>
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f7f7f5; --ink: #191919; --ink2: #5f5f5f; --line: #e4e4e0; --axis: #c2c2c2;
+    --blue: #257de0; --orange: #f47230; --aqua: #00b894; --yellow: #f2a600; --gray: #a3a3a3; --crit: #dc3c3d;
+    --good: #1f9d55;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]) { --bg: #161616; --panel: #202020; --ink: #f0f0f0; --ink2: #a8a8a8; --line: #333; --axis: #555;
+      --blue: #4c9bf0; --orange: #f5884f; --aqua: #2fd1ad; --yellow: #f5b82e; --gray: #7a7a7a; --crit: #ef5a5b; --good: #3bbf74; }
+  }
+  :root[data-theme=dark] { --bg: #161616; --panel: #202020; --ink: #f0f0f0; --ink2: #a8a8a8; --line: #333; --axis: #555;
+      --blue: #4c9bf0; --orange: #f5884f; --aqua: #2fd1ad; --yellow: #f5b82e; --gray: #7a7a7a; --crit: #ef5a5b; --good: #3bbf74; }
+  :root { color-scheme: light dark; } :root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; font-size: 14px; }
+  header { padding: 20px 24px 8px; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .sub { color: var(--ink2); font-size: 13px; line-height: 1.5; max-width: 900px; }
+  .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 20px; padding: 12px 24px 32px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  aside { background: var(--panel); border-radius: 12px; padding: 16px; align-self: start; position: sticky; top: 12px; }
+  @media (max-width: 900px) { aside { position: static; } }
+  aside h2 { font-size: 13px; margin: 16px 0 8px; color: var(--ink2); font-weight: 600; letter-spacing: .02em; }
+  aside h2:first-child { margin-top: 0; }
+  .ctl { margin-bottom: 10px; }
+  .ctl label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 2px; }
+  .ctl label b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--blue); }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  input[type=range] { min-height: 28px; }
+  button { min-height: 32px; font: inherit; font-size: 12.5px; border: 1px solid var(--axis); background: var(--bg); color: var(--ink);
+    padding: 5px 9px; border-radius: 7px; cursor: pointer; }
+  button:hover { border-color: var(--blue); }
+  button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 6px 0; }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 1100px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tile { background: var(--panel); border-radius: 12px; padding: 12px 14px; min-height: 92px; }
+  .tile .k { font-size: 12px; color: var(--ink2); }
+  .tile .v { font-size: 26px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .tile .d { font-size: 12px; color: var(--ink2); line-height: 1.4; }
+  .st { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; }
+  .st.bad { color: var(--crit); } .st.ok { color: var(--good); } .st.warn { color: var(--yellow); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 6px; position: relative; }
+  .card h3 { margin: 0 0 2px; font-size: 14px; }
+  .card .cap { font-size: 12px; color: var(--ink2); margin-bottom: 4px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--ink2); font-size: 11.5px; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px;
+    padding: 5px 8px; border-radius: 6px; white-space: nowrap; opacity: 0; transition: opacity .08s; z-index: 5; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink2); margin: 2px 0 4px; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px;
+    background: var(--c); vertical-align: -1px; }
+  .bars { display: grid; grid-template-columns: 70px 1fr 44px; gap: 6px 8px; align-items: center; font-size: 12.5px; margin: 6px 0 10px; }
+  .bar { height: 12px; border-radius: 4px; background: var(--line); position: relative; overflow: hidden; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+  .bar u { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+  footer { color: var(--ink2); font-size: 12px; padding: 0 24px 28px; line-height: 1.6; }
+  a { color: var(--blue); }
+</style>
+</head>
+<body>
+<header>
+  <h1>ALD 가상 장비 시뮬레이터</h1>
+  <div class="sub">Al₂O₃ 열 ALD의 TMA 반주기, 지름 100 nm·종횡비 80 홀. 200번째 웨이퍼부터 고장을 넣으면 1,000장 동안 단차 피복 불량, 기생 CVD,
+    장비 로그 경보(MEWMA), 원인 추정이 어떻게 변하는지 바로 계산합니다. <b>모든 값은 모델로 만든 가상 데이터입니다.</b></div>
+</header>
+<div class="wrap">
+  <aside>
+    <h2>레시피</h2>
+    <div class="ctl"><label>TMA 분압 <b id="v_p"></b></label><input id="p" type="range" min="5" max="80" step="1"></div>
+    <div class="ctl"><label>펄스 시간 <b id="v_t"></b></label><input id="t" type="range" min="40" max="700" step="1"></div>
+    <div class="ctl"><label>퍼지 시간 <b id="v_tp"></b></label><input id="tp" type="range" min="40" max="400" step="1"></div>
+    <div class="row">
+      <button data-recipe="20,226,130">권장 20 Pa</button>
+      <button data-recipe="40,114,171">최단 사이클 40 Pa</button>
+      <button data-recipe="20,178,130">최소 노출 (마진 0)</button>
+    </div>
+    <h2>고장 (200번째 웨이퍼부터, 1,000번째에 최대)</h2>
+    <div class="ctl"><label>ALD 밸브 응답 지연 <b id="v_valve"></b></label><input id="valve" type="range" min="0" max="80" step="1"></div>
+    <div class="ctl"><label>소스 공급 저하 <b id="v_source"></b></label><input id="source" type="range" min="0" max="40" step="1"></div>
+    <div class="ctl"><label>압력 게이지 영점 드리프트 <b id="v_gauge"></b></label><input id="gauge" type="range" min="0" max="40" step="1"></div>
+    <div class="ctl"><label>펌프 배기 성능 저하 <b id="v_pump"></b></label><input id="pump" type="range" min="0" max="40" step="1"></div>
+    <label class="check"><input id="step" type="checkbox"> 서서히가 아니라 한 번에 (계단형 고장)</label>
+    <div class="row"><button data-fault="valve">밸브 예시</button><button data-fault="gauge">숨은 게이지 고장</button>
+      <button data-fault="combo">소스+펌프 동시</button><button data-fault="none">고장 없음</button></div>
+    <h2>대응</h2>
+    <label class="check"><input id="r2r" type="checkbox"> R2R 자동 보정 (펄스 시간 조정)</label>
+    <label class="check"><input id="ref" type="checkbox"> 기준 압력계 추가 (센서 11개)</label>
+    <div class="row" style="margin-top:8px"><button id="reroll">다른 난수로 다시</button></div>
+  </aside>
+  <main>
+    <div class="tiles">
+      <div class="tile"><div class="k">단차 피복 불량</div><div class="v" id="k_cov"></div><div class="d" id="k_cov_d"></div></div>
+      <div class="tile"><div class="k">기생 CVD 불량</div><div class="v" id="k_cvd"></div><div class="d" id="k_cvd_d"></div></div>
+      <div class="tile"><div class="k">MEWMA 첫 경보</div><div class="v" id="k_alarm"></div><div class="d" id="k_alarm_d"></div></div>
+      <div class="tile"><div class="k">반주기 시간 (펄스 + 퍼지)</div><div class="v" id="k_cycle"></div><div class="d" id="k_cycle_d"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>가장자리 홀의 노출량 / 필요한 노출량</h3>
+        <div class="cap">1 아래로 내려간 웨이퍼가 단차 피복 불량 (바닥 커버리지 0.95 미만)</div>
+        <div class="legend"><span style="--c:var(--gray)">합격</span><span style="--c:var(--crit)">불량</span></div>
+        <div id="c_ratio"></div></div>
+      <div class="card"><h3>전 센서 다변량 관리도 (MEWMA T²)</h3>
+        <div class="cap">관리 한계를 3장 연속 넘으면 경보. 정상 장비 2만 장에서 오경보가 1만 장에 한 번 이하가 되도록 맞춤. R2R 을 켜면 센서 상관이 바뀌어 기준을 다시 잡는다</div>
+        <div class="legend"><span style="--c:var(--blue)">T²</span><span style="--c:var(--ink2)">관리 한계</span></div>
+        <div id="c_t2"></div></div>
+      <div class="card"><h3>H₂O 도입 시 잔류 TMA 분압</h3>
+        <div class="cap">규격 0.02 Pa를 넘으면 기생 CVD (가정 규격)</div>
+        <div class="legend"><span style="--c:var(--aqua)">잔류 분압</span><span style="--c:var(--crit)">규격</span></div>
+        <div id="c_cvd"></div></div>
+      <div class="card"><h3>원인 추정과 펄스 설정</h3>
+        <div class="cap">마지막 100장의 센서 이동을 고장별 단위 지문으로 분해 (막대: 추정, 검은 선: 실제)</div>
+        <div class="bars" id="bars"></div>
+        <div class="cap">펄스 시간 설정 [ms]: R2R 를 켜면 웨이퍼마다 바뀐다</div>
+        <div id="c_tset"></div></div>
+    </div>
+  </main>
+</div>
+<footer>
+  계산 방법: 장비 계층(밸브 응답, 소스 증기압, 압력·유량 제어, 가장자리 분압 저하)과 퍼지 모델은 저장소의 파이썬 코드와 같은 식입니다.
+  홀 내부의 확산-반응 계산은 무거워서, 파이썬으로 구한 '필요한 노출량' 분포(로그 정규)와 커버리지 곡선만 넣었습니다.
+  변동과 고장의 크기, 퍼지 매개변수, CVD 규격은 가정값입니다.
+  코드와 보고서: <a href="https://github.com/dongunny/ald-virtual-tool">github.com/dongunny/ald-virtual-tool</a>
+</footer>
+<script>
+const PRM = /*__PARAMS__*/null;
+const N = 1000, ONSET = 200, LAM = 0.1;
+const NAMES = ["valve", "source", "gauge", "pump"];
+const LABEL = {valve: "밸브", source: "소스", gauge: "게이지", pump: "펌프"};
+const COLOR = {valve: "var(--blue)", source: "var(--orange)", gauge: "var(--aqua)", pump: "var(--yellow)"};
+const KEYS = ["valve_open_ms", "width_loss_ms", "pulse_peak_Pa", "pulse_area_Pa_s", "chamber_P_Pa", "apc_pos_pct",
+              "canister_T_C", "carrier_sccm", "heater_T_C", "heater_pwr_pct"];
+const nom = PRM.nominal, sg = PRM.sigma, sn = PRM.sensor;
+
+// ---------- 난수
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function makeRng(seed) { const u = mulberry32(seed); let spare = null;
+  return { u, n(mu = 0, s = 1) { if (spare !== null) { const v = spare; spare = null; return mu + s * v; }
+    let a, b, r; do { a = 2 * u() - 1; b = 2 * u() - 1; r = a * a + b * b; } while (r === 0 || r >= 1);
+    const f = Math.sqrt(-2 * Math.log(r) / r); spare = b * f; return mu + s * a * f; } }; }
+
+// ---------- 장비 모델 (vtool/equipment.py 와 같은 식)
+const vp = T_C => Math.exp(PRM.vp.A + PRM.vp.B / (T_C + 273.15));
+const VP0 = vp(nom.T_can);
+function levelAt(i, f) {
+  if (!f.sev) return 0;
+  if (f.step) return i >= ONSET ? f.sev : 0;
+  return Math.min(Math.max((i - ONSET) / (N - 1 - ONSET), 0), 1) * f.sev;
+}
+function wafer(i, faults, rng) {
+  const lv = {}; for (const k of NAMES) lv[k] = levelAt(i, faults[k] || {});
+  const amt = {}; for (const k of NAMES) amt[k] = PRM.fault_max[k] * lv[k];
+  return { lv,
+    t_open: nom.t_open_ms + amt.valve + rng.n() * sg.t_open_ms * (1 + 2 * lv.valve),
+    t_close: nom.t_close_ms + rng.n(0, sg.t_close_ms),
+    T_can: nom.T_can + rng.n(0, sg.T_can),
+    f_fill: 1 - amt.source,
+    P_actual: nom.P_total * (1 - amt.gauge + rng.n(0, sg.P_total_rel)),
+    Q_actual: nom.Q_carrier * (1 + rng.n(0, sg.Q_carrier_rel)),
+    pump_eff: 1 - amt.pump,
+    T_wafer: nom.T_wafer + rng.n(0, sg.T_wafer),
+    edge: Math.max(nom.edge_drop + rng.n(0, sg.edge_drop), 0),
+    lnreq: rng.n(PRM.dreq.mu, PRM.dreq.sd) };
+}
+function process(w, p_set, t_set, t_purge, rng) {
+  const T_on = Math.max(t_set - (w.t_open - w.t_close) * 1e-3, 0);
+  const p_ss = p_set * vp(w.T_can) / VP0 * w.f_fill * (w.P_actual / nom.P_total) * (nom.Q_carrier / w.Q_actual);
+  const dose_c = p_ss * T_on, dose_e = dose_c * (1 - w.edge);
+  const tau = nom.tau_fill_ms * 1e-3;
+  const peak = p_ss * (1 - Math.exp(-T_on / tau));
+  // 퍼지 (vtool/purge.py)
+  const tau_f = tau / w.pump_eff * Math.exp(rng.n(0, PRM.purge.tau_jitter));
+  const t_eff = Math.max(t_purge - w.t_close * 1e-3 + w.t_open * 1e-3, 0);
+  const resid = peak * ((1 - PRM.purge.a_slow) * Math.exp(-t_eff / tau_f) + PRM.purge.a_slow * Math.exp(-t_eff / PRM.purge.tau_slow));
+  const apc = nom.apc_pos * (nom.P_total / w.P_actual) * (w.Q_actual / nom.Q_carrier) / w.pump_eff;
+  const log = {
+    valve_open_ms: w.t_open + rng.n(0, sn.valve_open_ms),
+    width_loss_ms: t_set * 1e3 - (T_on * 1e3 + rng.n(0, sn.pulse_width_ms)),
+    pulse_peak_Pa: peak * (1 + rng.n(0, sn.pulse_peak_rel)),
+    pulse_area_Pa_s: dose_c * (1 + rng.n(0, sn.pulse_area_rel)),
+    chamber_P_Pa: nom.P_total + rng.n(0, sn.chamber_P_Pa),
+    apc_pos_pct: apc + rng.n(0, sn.apc_pos_pct),
+    canister_T_C: w.T_can + rng.n(0, sn.canister_T_C),
+    carrier_sccm: w.Q_actual * (1 + rng.n(0, sn.carrier_rel)),
+    heater_T_C: w.T_wafer - 273.15 + rng.n(0, sn.heater_T_C),
+    heater_pwr_pct: nom.heater_pwr + 0.8 * (w.T_wafer - nom.T_wafer) + rng.n(0, sn.heater_pwr_pct),
+    ref_P_Pa: w.P_actual + rng.n(0, 0.15),
+  };
+  return { T_on, p_ss, dose_e, resid, log, ratio: dose_e / Math.exp(w.lnreq) };
+}
+
+// ---------- R2R (vt9_r2r_pm.py 와 같은 제어기)
+function makeR2R(p_set, t_nom) {
+  const d0 = (nom.t_open_ms - nom.t_close_ms) * 1e-3, target = p_set * (t_nom - d0);
+  let ph = p_set, dh = d0;
+  return { next: () => Math.min(target / ph + dh, 1.5 * t_nom),
+    update(t_set, width, area) { if (width > 1e-3) { ph = 0.8 * ph + 0.2 * area / width; dh = 0.8 * dh + 0.2 * (t_set - width); } } };
+}
+
+function run(cfg, faults, seed, useR2R) {
+  const rng = makeRng(seed), ctl = useR2R ? makeR2R(cfg.p, cfg.t) : null;
+  const out = { ratio: [], resid: [], tset: [], logs: [], lv: [] };
+  for (let i = 0; i < N; i++) {
+    const w = wafer(i, faults, rng);
+    const t_set = ctl ? ctl.next() : cfg.t;
+    const r = process(w, cfg.p, t_set, cfg.tp, rng);
+    if (ctl) ctl.update(t_set, (t_set * 1e3 - r.log.width_loss_ms) / 1e3, r.log.pulse_area_Pa_s);   // 측정 펄스 폭 = 설정 - 손실
+    out.ratio.push(r.ratio); out.resid.push(r.resid); out.tset.push(t_set); out.logs.push(r.log); out.lv.push(w.lv);
+  }
+  return out;
+}
+
+// ---------- 다변량 통계
+function stats(logs, keys) {
+  const n = logs.length, k = keys.length, mu = new Array(k).fill(0), sd = new Array(k).fill(0);
+  for (const l of logs) keys.forEach((key, j) => mu[j] += l[key] / n);
+  for (const l of logs) keys.forEach((key, j) => sd[j] += (l[key] - mu[j]) ** 2 / (n - 1));
+  for (let j = 0; j < k; j++) sd[j] = Math.sqrt(sd[j]);
+  const R = Array.from({length: k}, () => new Array(k).fill(0));
+  for (const l of logs) { const z = keys.map((key, j) => (l[key] - mu[j]) / sd[j]);
+    for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) R[a][b] += z[a] * z[b] / (n - 1); }
+  return { mu, sd, Rinv: inv(R) };
+}
+function inv(A) {
+  const n = A.length, M = A.map((r, i) => [...r, ...Array.from({length: n}, (_, j) => +(i === j))]);
+  for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    [M[c], M[p]] = [M[p], M[c]]; const d = M[c][c]; for (let j = 0; j < 2 * n; j++) M[c][j] /= d;
+    for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; for (let j = 0; j < 2 * n; j++) M[r][j] -= f * M[c][j]; } }
+  return M.map(r => r.slice(n));
+}
+const zOf = (l, S, keys) => keys.map((key, j) => (l[key] - S.mu[j]) / S.sd[j]);
+function t2Series(logs, S, keys) {
+  let e = new Array(keys.length).fill(0); const out = [];
+  for (const l of logs) { const z = zOf(l, S, keys); e = e.map((v, j) => LAM * z[j] + (1 - LAM) * v);
+    let s = 0; for (let a = 0; a < e.length; a++) for (let b = 0; b < e.length; b++) s += e[a] * S.Rinv[a][b] * e[b];
+    out.push(s * (2 - LAM) / LAM); }
+  return out;
+}
+function countRuns(x, h, run = 3) { let c = 0, k = 0; for (const v of x) { if (v > h) { c++; if (c === run) k++; } else c = 0; } return k; }
+function firstRun(x, h, run = 3) { let c = 0; for (let i = 0; i < x.length; i++) { c = x[i] > h ? c + 1 : 0; if (c >= run) return i - run + 1; } return -1; }
+function calibrate(t2) { let lo = 0, hi = Math.max(...t2); const allowed = Math.floor(1e-4 * t2.length);
+  for (let it = 0; it < 50; it++) { const m = (lo + hi) / 2; if (countRuns(t2, m) > allowed) lo = m; else hi = m; } return hi; }
+function nnls(B, y, iters = 3000) {   // 4개 변수용 투영 경사법
+  const k = B[0].length; let x = new Array(k).fill(0);
+  let L = 0; for (let a = 0; a < k; a++) for (let r = 0; r < B.length; r++) L += B[r][a] ** 2;
+  const step = 1 / L;
+  for (let it = 0; it < iters; it++) { const res = B.map((row, r) => row.reduce((s, v, a) => s + v * x[a], 0) - y[r]);
+    x = x.map((v, a) => Math.max(0, v - step * B.reduce((s, row, r) => s + row[a] * res[r], 0))); }
+  return x;
+}
+
+// ---------- 캐시: 레시피·센서 구성마다 기준 통계, 한계, 지문
+const cache = {};
+function baseline(cfg, keys, r2r) {   // R2R 를 켜면 센서 상관이 바뀌므로 기준도 R2R 상태에서 다시 잡는다
+  const key = [cfg.p, cfg.t, cfg.tp, keys.length, r2r].join("|");
+  if (cache[key]) return cache[key];
+  const ref = run(cfg, {}, 9001, r2r);
+  const ref2 = run(cfg, {}, 9002, r2r), ref3 = run(cfg, {}, 9003, r2r);
+  const S = stats([...ref.logs, ...ref2.logs, ...ref3.logs], keys);
+  let cal = []; for (let s = 0; s < 20; s++) cal = cal.concat(t2Series(run(cfg, {}, 7000 + s, r2r).logs, S, keys));
+  const h = calibrate(cal);
+  const B = keys.map(() => new Array(NAMES.length).fill(0));
+  NAMES.forEach((f, a) => { const r = run(cfg, {[f]: {sev: 1}}, 8100 + a, r2r);
+    const zs = r.logs.slice(-100).map(l => zOf(l, S, keys)); const lv = r.lv.slice(-100).reduce((s, v) => s + v[f], 0) / 100;
+    keys.forEach((_, j) => B[j][a] = zs.reduce((s, z) => s + z[j], 0) / 100 / lv); });
+  return (cache[key] = { S, h, B });
+}
+
+// ---------- 차트 (SVG)
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function niceTicks(lo, hi, n = 5) { const span = hi - lo, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(s => s * mag).find(s => span / s <= n) || mag * 10; const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10)); return out; }
+function chart(id, o) {
+  const box = document.getElementById(id); box.innerHTML = ""; box.style.position = "relative";
+  const Wd = Math.max(box.clientWidth || 560, 280), H = o.h || 210, m = {l: 46, r: 12, t: 8, b: 26};
+  const s = el("svg", {viewBox: `0 0 ${Wd} ${H}`, width: Wd, height: H, role: "img", "aria-label": o.aria || ""}, box);
+  const xs = i => m.l + (i / (N - 1)) * (Wd - m.l - m.r);
+  const [y0, y1] = o.ylim; const ylog = !!o.ylog;
+  const ys = v => { const t = ylog ? (Math.log10(Math.max(v, y0)) - Math.log10(y0)) / (Math.log10(y1) - Math.log10(y0)) : (v - y0) / (y1 - y0);
+    return H - m.b - Math.min(Math.max(t, -0.02), 1.02) * (H - m.t - m.b); };
+  const ticks = ylog ? (() => { const t = []; for (let e = Math.ceil(Math.log10(y0)); e <= Math.floor(Math.log10(y1)); e++) t.push(10 ** e); return t; })() : niceTicks(y0, y1);
+  for (const v of ticks) { el("line", {x1: m.l, x2: Wd - m.r, y1: ys(v), y2: ys(v), stroke: "var(--line)"}, s);
+    el("text", {x: m.l - 6, y: ys(v) + 4, "text-anchor": "end"}, s).textContent = ylog ? (v >= 1 ? v : v.toExponential(0).replace("e-", "e−")) : v; }
+  for (const v of (Wd < 420 ? [0, 500, 1000] : [0, 200, 400, 600, 800, 1000])) { const x = xs(Math.min(v, N - 1));
+    el("text", {x, y: H - 8, "text-anchor": "middle"}, s).textContent = v; }
+  el("rect", {x: m.l, y: m.t, width: xs(ONSET) - m.l, height: H - m.t - m.b, fill: "var(--line)", opacity: .35}, s);
+  el("line", {x1: m.l, x2: Wd - m.r, y1: H - m.b, y2: H - m.b, stroke: "var(--axis)"}, s);
+  for (const hl of (o.hlines || [])) { el("line", {x1: m.l, x2: Wd - m.r, y1: ys(hl.y), y2: ys(hl.y), stroke: hl.c, "stroke-width": 1.4, "stroke-dasharray": hl.dash || ""}, s);
+    if (hl.label) { const L = hl.left; const t = el("text", {x: L ? m.l + 4 : Wd - m.r, y: ys(hl.y) + (L ? 14 : -4), "text-anchor": L ? "start" : "end"}, s);
+      t.textContent = hl.label; t.style.fill = hl.c; } }
+  for (const vl of (o.vlines || [])) if (vl.i >= 0) { el("line", {x1: xs(vl.i), x2: xs(vl.i), y1: m.t, y2: H - m.b, stroke: vl.c, "stroke-width": 1.4}, s);
+    const t = el("text", {x: xs(vl.i) + (vl.i > 700 ? -4 : 4), y: m.t + 11 + (vl.dy || 0), "text-anchor": vl.i > 700 ? "end" : "start"}, s); t.textContent = vl.label; t.style.fill = vl.c; t.style.fontWeight = 600; }
+  for (const se of o.series) {
+    if (se.type === "line") { let d = ""; se.y.forEach((v, i) => d += (i ? "L" : "M") + xs(i).toFixed(1) + "," + ys(v).toFixed(1));
+      el("path", {d, fill: "none", stroke: se.c, "stroke-width": 1.8, "stroke-linejoin": "round"}, s); }
+    else { const g = el("g", {}, s); se.y.forEach((v, i) => { const c = se.color(i); el("circle", {cx: xs(i), cy: ys(v), r: c.r || 1.8, fill: c.c, opacity: c.o || .8}, g); }); }
+  }
+  const tip = document.createElement("div"); tip.className = "tip"; box.appendChild(tip);
+  const cross = el("line", {y1: m.t, y2: H - m.b, stroke: "var(--ink2)", "stroke-width": 1, opacity: 0}, s);
+  s.addEventListener("mousemove", ev => { const r = s.getBoundingClientRect(); const px = (ev.clientX - r.left) / r.width * Wd;
+    const i = Math.round(Math.min(Math.max((px - m.l) / (Wd - m.l - m.r), 0), 1) * (N - 1));
+    cross.setAttribute("x1", xs(i)); cross.setAttribute("x2", xs(i)); cross.setAttribute("opacity", .5);
+    tip.innerHTML = `웨이퍼 ${i + 1}<br>${o.fmt(i)}`; tip.style.opacity = 1;
+    const left = (xs(i) / Wd) * r.width; tip.style.left = Math.min(left + 10, r.width - 150) + "px"; tip.style.top = "10px"; });
+  s.addEventListener("mouseleave", () => { tip.style.opacity = 0; cross.setAttribute("opacity", 0); });
+}
+
+// ---------- 화면
+const $ = id => document.getElementById(id);
+const ctlIds = ["p", "t", "tp", "valve", "source", "gauge", "pump"];
+let seed = 1;
+function setVals(o) { for (const k in o) $(k).value = o[k]; }
+setVals({p: 20, t: 226, tp: 130, valve: 50, source: 0, gauge: 0, pump: 0});
+function update() {
+  const cfg = {p: +$("p").value, t: +$("t").value / 1e3, tp: +$("tp").value / 1e3};
+  const sev = k => +$(k).value / (PRM.fault_max[k] * (k === "valve" ? 1 : 100));
+  const step = $("step").checked;
+  const faults = {}; for (const k of NAMES) faults[k] = {sev: sev(k), step};
+  $("v_p").textContent = cfg.p + " Pa"; $("v_t").textContent = $("t").value + " ms"; $("v_tp").textContent = $("tp").value + " ms";
+  $("v_valve").textContent = "+" + $("valve").value + " ms"; for (const k of ["source", "gauge", "pump"]) $("v_" + k).textContent = (+$(k).value ? "−" : "") + $(k).value + " %";
+  const keys = $("ref").checked ? [...KEYS, "ref_P_Pa"] : KEYS;
+  const base = baseline(cfg, keys, $("r2r").checked);
+  const r = run(cfg, faults, 100 + seed, $("r2r").checked);
+  const t2 = t2Series(r.logs, base.S, keys);
+  const fail = r.ratio.map(v => v < 1), cvd = r.resid.map(v => v > PRM.purge.spec);
+  const nf = fail.filter(Boolean).length, ncvd = cvd.filter(Boolean).length;
+  const ff = fail.indexOf(true), fc = cvd.indexOf(true), alarm = firstRun(t2, base.h);
+  const firstBad = [ff, fc].filter(v => v >= 0).sort((a, b) => a - b)[0] ?? -1;
+  // 타일
+  $("k_cov").textContent = nf; $("k_cov").style.color = nf ? "var(--crit)" : "var(--ink)";
+  $("k_cov_d").innerHTML = nf ? `1,000장 중 · 첫 불량 ${ff + 1}번째` : `1,000장 중 <span class="st ok">● 없음</span>`;
+  $("k_cvd").textContent = ncvd; $("k_cvd").style.color = ncvd ? "var(--crit)" : "var(--ink)";
+  $("k_cvd_d").innerHTML = ncvd ? `1,000장 중 · 첫 불량 ${fc + 1}번째` : `1,000장 중 <span class="st ok">● 없음</span>`;
+  if (alarm < 0) { $("k_alarm").textContent = "없음"; $("k_alarm_d").innerHTML = firstBad >= 0 ? `<span class="st bad">▲ 경보 없이 불량 발생</span>` : "정상 범위"; }
+  else { $("k_alarm").textContent = (alarm + 1) + "번째";
+    $("k_alarm_d").innerHTML = alarm < ONSET ? `<span class="st warn">● 고장 전 경보 (오경보)</span>` : firstBad < 0 ? "불량 없이 경보 (정비 신호)" :
+      firstBad > alarm ? `<span class="st ok">● 첫 불량보다 ${firstBad - alarm}장 먼저</span>` : `<span class="st bad">▲ 첫 불량보다 ${alarm - firstBad}장 늦음</span>`; }
+  const tAvg = r.tset.slice(ONSET).reduce((a, b) => a + b, 0) / (N - ONSET);
+  $("k_cycle").textContent = Math.round((tAvg + cfg.tp) * 1e3) + " ms";
+  $("k_cycle_d").textContent = $("r2r").checked ? `고장 구간 평균 펄스 ${Math.round(tAvg * 1e3)} ms + 퍼지 ${$("tp").value} ms` : `펄스 ${$("t").value} ms + 퍼지 ${$("tp").value} ms`;
+  // 차트
+  const ry = r.ratio.map(v => Math.min(Math.max(v, 0.4), 2.4));
+  chart("c_ratio", {ylim: [0.4, 2.4], series: [{y: ry, color: i => fail[i] ? {c: "var(--crit)", r: 2.2, o: .95} : {c: "var(--gray)", o: .55}}],
+    hlines: [{y: 1, c: "var(--crit)", label: "합격선", left: true}], vlines: [{i: ff, c: "var(--crit)", label: "첫 불량"}, {i: alarm, c: "var(--blue)", label: "경보", dy: 14}],
+    fmt: i => `노출량 비 ${r.ratio[i].toFixed(3)} ${fail[i] ? "· 불량" : ""}`, aria: "웨이퍼별 노출량 비율"});
+  chart("c_t2", {ylim: [0.3, 1e5], ylog: true, series: [{type: "line", y: t2.map(v => Math.max(v, 0.3)), c: "var(--blue)"}],
+    hlines: [{y: base.h, c: "var(--ink2)", dash: "4 3", label: "관리 한계"}], vlines: [{i: alarm, c: "var(--blue)", label: "경보"}, {i: ff, c: "var(--crit)", label: "첫 불량", dy: 14}],
+    fmt: i => `T² ${t2[i].toFixed(1)}`, aria: "MEWMA 통계량"});
+  chart("c_cvd", {ylim: [1e-3, 10], ylog: true, series: [{y: r.resid.map(v => Math.max(v, 1e-3)), color: i => cvd[i] ? {c: "var(--crit)", r: 2.2, o: .95} : {c: "var(--aqua)", o: .6}}],
+    hlines: [{y: PRM.purge.spec, c: "var(--crit)", label: "규격 0.02 Pa"}], vlines: [{i: fc, c: "var(--crit)", label: "첫 CVD 불량"}],
+    fmt: i => `잔류 ${r.resid[i].toExponential(2)} Pa`, aria: "잔류 TMA 분압"});
+  const ts = r.tset.map(v => v * 1e3), tmin = Math.min(...ts), tmax = Math.max(...ts);
+  chart("c_tset", {h: 140, ylim: [Math.floor((tmin * 0.9) / 10) * 10, Math.ceil((Math.max(tmax, tmin + 20) * 1.08) / 10) * 10],
+    series: [{type: "line", y: ts, c: "var(--orange)"}], fmt: i => `펄스 ${ts[i].toFixed(1)} ms`, aria: "펄스 시간 설정"});
+  // 원인 추정
+  const zbar = keys.map((_, j) => r.logs.slice(-100).reduce((s, l) => s + zOf(l, base.S, keys)[j], 0) / 100);
+  const est = nnls(base.B, zbar);
+  const truth = NAMES.map(k => r.lv.slice(-100).reduce((s, v) => s + v[k], 0) / 100);
+  const vmax = Math.max(0.6, ...est, ...truth);
+  $("bars").innerHTML = NAMES.map((k, a) => `<div>${LABEL[k]}</div><div class="bar"><i style="width:${(est[a] / vmax * 100).toFixed(1)}%;background:${COLOR[k]}"></i>` +
+    `<u style="left:calc(${(truth[a] / vmax * 100).toFixed(1)}% - 1px)"></u></div><div style="text-align:right;font-variant-numeric:tabular-nums">${est[a].toFixed(2)}</div>`).join("");
+}
+for (const id of ctlIds) $(id).addEventListener("input", update);
+for (const id of ["step", "r2r", "ref"]) $(id).addEventListener("change", update);
+document.querySelectorAll("[data-recipe]").forEach(b => b.addEventListener("click", () => {
+  const [p, t, tp] = b.dataset.recipe.split(",").map(Number); setVals({p, t, tp}); update(); }));
+const PRESET = {valve: {valve: 50, source: 0, gauge: 0, pump: 0}, gauge: {valve: 0, source: 0, gauge: 25, pump: 0},
+  combo: {valve: 0, source: 15, gauge: 0, pump: 15}, none: {valve: 0, source: 0, gauge: 0, pump: 0}};
+document.querySelectorAll("[data-fault]").forEach(b => b.addEventListener("click", () => { setVals(PRESET[b.dataset.fault]); update(); }));
+$("reroll").addEventListener("click", () => { seed++; update(); });
+let lastW = 0, rt = null;
+const ro = new ResizeObserver(() => { const w = document.getElementById("c_ratio").clientWidth;
+  if (Math.abs(w - lastW) > 8) { lastW = w; clearTimeout(rt); rt = setTimeout(update, 120); } });
+ro.observe(document.querySelector("main"));
+update();
+</script>
+</body>
+</html>

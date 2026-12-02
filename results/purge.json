@@ -1,0 +1,175 @@
+{
+  "note": "모델 기반 가상 데이터 (실측 아님)",
+  "n_wafer": 20000,
+  "cpk_target": 1.33,
+  "p_res_spec_Pa": 0.02,
+  "tau_slow_s": 0.12,
+  "a_slow": 0.002,
+  "rows": [
+    {
+      "p_Pa": 5.0,
+      "t_pulse_ms": 876.3924358394071,
+      "t_purge_ms": 93.45470507651044,
+      "t_purge_pumpdeg_ms": 133.13371624644788,
+      "half_cycle_ms": 969.8471409159175,
+      "half_cycle_pumpdeg_ms": 1009.526152085855,
+      "t_purge_nominal_ms": 81.955
+    },
+    {
+      "p_Pa": 7.5,
+      "t_pulse_ms": 585.8656532302211,
+      "t_purge_ms": 102.09815451889881,
+      "t_purge_pumpdeg_ms": 144.4886891040369,
+      "half_cycle_ms": 687.96380774912,
+      "half_cycle_pumpdeg_ms": 730.354342334258,
+      "t_purge_nominal_ms": 90.1
+    },
+    {
+      "p_Pa": 10.0,
+      "t_pulse_ms": 440.8242086530937,
+      "t_purge_ms": 108.87468347755203,
+      "t_purge_pumpdeg_ms": 152.9924235837825,
+      "half_cycle_ms": 549.6988921306457,
+      "half_cycle_pumpdeg_ms": 593.8166322368762,
+      "t_purge_nominal_ms": 96.595
+    },
+    {
+      "p_Pa": 12.5,
+      "t_pulse_ms": 353.5335775767271,
+      "t_purge_ms": 114.65100415625784,
+      "t_purge_pumpdeg_ms": 159.8162080572365,
+      "half_cycle_ms": 468.18458173298495,
+      "half_cycle_pumpdeg_ms": 513.3497856339636,
+      "t_purge_nominal_ms": 102.28000000000002
+    },
+    {
+      "p_Pa": 15.0,
+      "t_pulse_ms": 295.45652781025643,
+      "t_purge_ms": 119.8871489832527,
+      "t_purge_pumpdeg_ms": 165.6901272945106,
+      "half_cycle_ms": 415.34367679350913,
+      "half_cycle_pumpdeg_ms": 461.14665510476704,
+      "t_purge_nominal_ms": 107.545
+    },
+    {
+      "p_Pa": 20.0,
+      "t_pulse_ms": 222.87508821069423,
+      "t_purge_ms": 129.62938977034355,
+      "t_purge_pumpdeg_ms": 175.70692225490347,
+      "half_cycle_ms": 352.5044779810378,
+      "half_cycle_pumpdeg_ms": 398.5820104655977,
+      "t_purge_nominal_ms": 117.665
+    },
+    {
+      "p_Pa": 25.0,
+      "t_pulse_ms": 179.31603098005323,
+      "t_purge_ms": 139.15906578949944,
+      "t_purge_pumpdeg_ms": 184.29340995498933,
+      "half_cycle_ms": 318.47509676955264,
+      "half_cycle_pumpdeg_ms": 363.6094409350425,
+      "t_purge_nominal_ms": 128.06500000000003
+    },
+    {
+      "p_Pa": 30.0,
+      "t_pulse_ms": 150.29834906441468,
+      "t_purge_ms": 148.88262902786664,
+      "t_purge_pumpdeg_ms": 192.04018215350516,
+      "half_cycle_ms": 299.1809780922813,
+      "half_cycle_pumpdeg_ms": 342.3385312179198,
+      "t_purge_nominal_ms": 139.35500000000002
+    },
+    {
+      "p_Pa": 35.0,
+      "t_pulse_ms": 129.74884538203696,
+      "t_purge_ms": 159.48371732156374,
+      "t_purge_pumpdeg_ms": 199.31914442349807,
+      "half_cycle_ms": 289.2325627036007,
+      "half_cycle_pumpdeg_ms": 329.06798980553503,
+      "t_purge_nominal_ms": 151.62
+    },
+    {
+      "p_Pa": 40.0,
+      "t_pulse_ms": 114.17180238587206,
+      "t_purge_ms": 170.86139332604944,
+      "t_purge_pumpdeg_ms": 206.1691246180999,
+      "half_cycle_ms": 285.0331957119215,
+      "half_cycle_pumpdeg_ms": 320.34092700397196,
+      "t_purge_nominal_ms": 164.385
+    },
+    {
+      "p_Pa": 45.0,
+      "t_pulse_ms": 102.29897497272759,
+      "t_purge_ms": 182.8121829621523,
+      "t_purge_pumpdeg_ms": 212.66911470229388,
+      "half_cycle_ms": 285.1111579348799,
+      "half_cycle_pumpdeg_ms": 314.9680896750215,
+      "t_purge_nominal_ms": 176.955
+    },
+    {
+      "p_Pa": 50.0,
+      "t_pulse_ms": 92.6542141219852,
+      "t_purge_ms": 194.509745853793,
+      "t_purge_pumpdeg_ms": 219.02492127992446,
+      "half_cycle_ms": 287.1639599757782,
+      "half_cycle_pumpdeg_ms": 311.67913540190966,
+      "t_purge_nominal_ms": 188.865
+    },
+    {
+      "p_Pa": 60.0,
+      "t_pulse_ms": 78.29141181989144,
+      "t_purge_ms": 215.77223395433975,
+      "t_purge_pumpdeg_ms": 231.3636578455771,
+      "half_cycle_ms": 294.0636457742312,
+      "half_cycle_pumpdeg_ms": 309.65506966546855,
+      "t_purge_nominal_ms": 210.22500000000002
+    },
+    {
+      "p_Pa": 70.0,
+      "t_pulse_ms": 68.05151994525657,
+      "t_purge_ms": 234.19341706357955,
+      "t_purge_pumpdeg_ms": 243.625832890757,
+      "half_cycle_ms": 302.24493700883613,
+      "half_cycle_pumpdeg_ms": 311.6773528360136,
+      "t_purge_nominal_ms": 228.585
+    },
+    {
+      "p_Pa": 80.0,
+      "t_pulse_ms": 60.41656323538517,
+      "t_purge_ms": 250.19029718714592,
+      "t_purge_pumpdeg_ms": 255.64062754165207,
+      "half_cycle_ms": 310.6068604225311,
+      "half_cycle_pumpdeg_ms": 316.05719077703725,
+      "t_purge_nominal_ms": 244.565
+    },
+    {
+      "p_Pa": 100.0,
+      "t_pulse_ms": 49.728749892210544,
+      "t_purge_ms": 276.95396294802777,
+      "t_purge_pumpdeg_ms": 278.74654518927855,
+      "half_cycle_ms": 326.6827128402383,
+      "half_cycle_pumpdeg_ms": 328.4752950814891,
+      "t_purge_nominal_ms": 271.32
+    }
+  ],
+  "optimum_healthy": {
+    "p_Pa": 40.0,
+    "t_pulse_ms": 114.17180238587206,
+    "t_purge_ms": 170.86139332604944,
+    "t_purge_pumpdeg_ms": 206.1691246180999,
+    "half_cycle_ms": 285.0331957119215,
+    "half_cycle_pumpdeg_ms": 320.34092700397196,
+    "t_purge_nominal_ms": 164.385
+  },
+  "optimum_pumpdeg": {
+    "p_Pa": 60.0,
+    "t_pulse_ms": 78.29141181989144,
+    "t_purge_ms": 215.77223395433975,
+    "t_purge_pumpdeg_ms": 231.3636578455771,
+    "half_cycle_ms": 294.0636457742312,
+    "half_cycle_pumpdeg_ms": 309.65506966546855,
+    "t_purge_nominal_ms": 210.22500000000002
+  },
+  "cvd_20Pa_normal_cpk_at_ppk_design": 1.6613727169886763,
+  "cvd_fail_rate_healthy_recipe_healthy": 5e-05,
+  "cvd_fail_rate_healthy_recipe_pump_-30%": 1.0
+}

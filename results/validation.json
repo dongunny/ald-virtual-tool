@@ -58,31 +58,31 @@
       "N": 50,
       "dtheta_max": 0.02,
       "max_abs_err": 0.0003201961595890035,
-      "ms_per_run": 0.194
+      "ms_per_run": 0.217
     },
     {
       "N": 100,
       "dtheta_max": 0.02,
       "max_abs_err": 0.0003461417361941832,
-      "ms_per_run": 0.35
+      "ms_per_run": 0.42
     },
     {
       "N": 200,
       "dtheta_max": 0.05,
       "max_abs_err": 0.002215305396909284,
-      "ms_per_run": 0.284
+      "ms_per_run": 0.355
     },
     {
       "N": 200,
       "dtheta_max": 0.02,
       "max_abs_err": 0.00035264389854516853,
-      "ms_per_run": 0.667
+      "ms_per_run": 0.842
     },
     {
       "N": 400,
       "dtheta_max": 0.01,
       "max_abs_err": 7.798491368993243e-05,
-      "ms_per_run": 2.645
+      "ms_per_run": 3.315
     }
   ],
   "default_max_abs_err": 0.00035264389854516853

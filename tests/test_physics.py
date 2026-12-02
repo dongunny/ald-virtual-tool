@@ -119,3 +119,49 @@ def test_threshold_calibration_hits_target_false_run_rate():
     h = S.calibrate_threshold(z, rate=1e-4, run=3)
     assert S.count_runs(z > h, 3) <= 10
     assert S.count_runs(z > 0.95 * h, 3) > 10
+
+
+# ---------------------------------------------------------------- 확장: 퍼지, 파형, 동시 고장, R2R
+def test_purge_residual_decays_and_pump_slows_it():
+    from vtool import purge as PG
+    st = E.sample_state(2000, np.random.default_rng(6))
+    r1 = PG.residual_pressure(0.15, st, 20.0)
+    r2 = PG.residual_pressure(0.25, st, 20.0)
+    assert np.all(r2 < r1)
+    bad = dict(st, pump_eff=np.full(2000, 0.7))
+    assert np.median(PG.residual_pressure(0.15, bad, 20.0)) > 1.5 * np.median(r1)
+    assert PG.min_purge_nominal(40.0) > PG.min_purge_nominal(20.0)
+
+
+def test_trace_features_recover_truth_at_1khz():
+    from vtool.trace import extract_features, make_traces
+    rng = np.random.default_rng(8)
+    st = E.sample_state(500, rng)
+    t, p, d = make_traces(20.0, 0.226, st, rng, 1000)
+    f = extract_features(t, p)
+    assert np.abs(f["valve_open_ms"] - st["t_open_ms"]).std() < 0.1
+    assert np.abs(f["pulse_area_Pa_s"] / d["dose_center"] - 1).max() < 0.01
+
+
+def test_multi_fault_levels_and_single_fault_backward_compatible():
+    a = E.sample_state(300, np.random.default_rng(9), fault="valve", onset=100)
+    b = E.sample_state(300, np.random.default_rng(9), fault=[dict(name="valve", onset=100)])
+    assert np.allclose(a["t_open_ms"], b["t_open_ms"])
+    c = E.sample_state(300, np.random.default_rng(9), fault=[dict(name="valve", onset=100, severity=0.5, shape="step"),
+                                                               dict(name="gauge", onset=100, severity=0.5)])
+    assert c["level_valve"][150] == 0.5 and c["level_gauge"][-1] == 0.5 and c["level_source"].max() == 0
+
+
+def test_r2r_restores_dose_under_valve_drift():
+    import vt9_r2r_pm as V
+    ctl = V.R2R(20.0, 0.226)
+    rng = np.random.default_rng(10)
+    st = E.sample_state(400, rng, fault=[dict(name="valve", onset=0, severity=0.5, shape="step")])
+    doses = []
+    for i in range(400):
+        t = float(ctl.t_next()[0])
+        sti = {k: v[i:i + 1] for k, v in st.items()}
+        lg, d = E.make_log(20.0, t, sti, rng)
+        ctl.update(np.array([t]), lg["pulse_width_ms"].to_numpy() * 1e-3, lg["pulse_area_Pa_s"].to_numpy())
+        doses.append(d["dose_center"][0])
+    assert abs(np.mean(doses[-100:]) / ctl.target - 1) < 0.01

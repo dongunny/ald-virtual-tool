@@ -79,6 +79,38 @@ def main():
           f"가상 계측 R²: 로그만 {vm['log_only']['r2']:.2f}, 입고 종횡비 계측 추가 {vm['log_plus_AR']['r2']:.2f}. "
           f"불량 재현율 {pct(vm['log_only']['fail_recall'], 0)} → {pct(vm['log_plus_AR']['fail_recall'], 0)}.", ""]
 
+    pg, tf, rp = load_json("purge.json"), load_json("trace_faults.json"), load_json("r2r_pm.json")
+    o, ob = pg["optimum_healthy"], pg["optimum_pumpdeg"]
+    r20 = next(r for r in pg["rows"] if r["p_Pa"] == 20.0)
+    L += ["## 6. 펄스·퍼지 함께 정하기 (기생 CVD, 웨이퍼 {:,}장)".format(pg["n_wafer"]), "",
+          "| 분압 | 펄스 | 퍼지 | 반주기 | 펌프 30 % 저하 대비 퍼지 |", "| --- | --- | --- | --- | --- |"]
+    for r in pg["rows"]:
+        if r["p_Pa"] in (10.0, 20.0, 30.0, 40.0, 60.0, 100.0):
+            L.append(f"| {r['p_Pa']:.0f} Pa | {r['t_pulse_ms']:.0f} ms | {r['t_purge_ms']:.0f} ms | {r['half_cycle_ms']:.0f} ms | {r['t_purge_pumpdeg_ms']:.0f} ms |")
+    L += ["", f"반주기 최단: 정상 펌프 {o['p_Pa']:.0f} Pa · {o['half_cycle_ms']:.0f} ms (20 Pa {r20['half_cycle_ms']:.0f} ms 대비 "
+          f"{pct(1 - o['half_cycle_ms'] / r20['half_cycle_ms'], 0)} 단축), 펌프 저하 대비 {ob['p_Pa']:.0f} Pa · {ob['half_cycle_pumpdeg_ms']:.0f} ms.",
+          f"정상 펌프로 최적화한 레시피를 펌프가 30 % 약해진 장비에서 쓰면 기생 CVD 불량률 {pct(pg['cvd_fail_rate_healthy_recipe_pump_-30%'], 0)}.",
+          f"같은 퍼지 시간에서 정규분포 Cpk {pg['cvd_20Pa_normal_cpk_at_ppk_design']:.2f} 대 백분위 Ppk 1.33 (분포가 한쪽으로 기울어 정규 가정이 과대평가).", ""]
+    L += ["## 7. 센서 파형 · 갑작스런 고장 · 동시 고장", "", "| 샘플링 | 밸브 열림 응답 오차 | 펄스 폭 오차 | 서서히 지연 감지 |", "| --- | --- | --- | --- |"]
+    for r in tf["sampling"]:
+        L.append(f"| {r['fs_Hz']:,} Hz | {r['open_err_sd_ms']:.2f} ms | {r['width_err_sd_ms']:.2f} ms | {r['detect_ramp_median']:.0f}장 |")
+    sc = tf["scenarios"]
+    L += ["", "| 시나리오 | 첫 불량 | 개별값 | EWMA | MEWMA |", "| --- | --- | --- | --- | --- |"]
+    for k, v in sc.items():
+        L.append(f"| {v['label']} | {v['first_fail_median']:.0f}장째 | {v['detect_shewhart_median']:.0f}장째 | {v['detect_ewma_median']:.0f}장째 | {v['detect_mewma_median']:.0f}장째 |")
+    idr = tf["identified_rate"]
+    L += ["", "동시 고장을 정확히 식별한 비율 (기본 센서 10개 → 기준 압력계 추가): " +
+          ", ".join(f"{sc[k]['label']} {pct(idr['base'][k], 0)} → {pct(idr['plus_ref'][k], 0)}" for k in sc) + ".", ""]
+    rr, best = rp["r2r"], rp["best"]
+    L += ["## 8. R2R 자동 보정과 PM 정책", "", "| 고장 | 불량 (보정 없음) | 불량 (R2R) | 펄스 증가 |", "| --- | --- | --- | --- |"]
+    for k, lab in (("valve", "밸브 지연"), ("source", "소스 고갈"), ("gauge", "게이지 드리프트")):
+        L.append(f"| {lab} | {rr[k]['fails_no_r2r_mean']:.0f} / 1,000 | {rr[k]['fails_r2r_mean']:.1f} / 1,000 | +{pct(rr[k]['pulse_increase_after_onset'], 0)} |")
+    names = {"run_to_failure": "사후 정비", "fixed": "주기 정비", "cbm": "상태 기반", "cbm_r2r": "상태 기반 + R2R"}
+    L += ["", "| PM 정책 | 최적 설정 | 1,000장당 비용 | 평균 PM 간격 |", "| --- | --- | --- | --- |"]
+    for k, v in best.items():
+        L.append(f"| {names[k]} | {v['param'] if v['param'] is not None else '-'} | {v['cost_per_1000_good']:.1f} | {v['wafers_per_pm']:,.0f}장 |")
+    L.append("")
+
     with open(os.path.join(RES, "summary.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L))
     print("\n".join(L))

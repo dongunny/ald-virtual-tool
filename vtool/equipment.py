@@ -94,40 +94,53 @@ def tma_vapor_pressure(T_C):
 
 
 # ------------------------------------------------------------------ 장비·웨이퍼 상태
-def sample_state(n, rng, fault=None, onset=0, severity=1.0):
+def _fault_specs(fault, onset, severity, shape):
+    if fault is None:
+        return []
+    if isinstance(fault, str):
+        return [dict(name=fault, onset=onset, severity=severity, shape=shape)]
+    return [dict(dict(onset=0, severity=1.0, shape="ramp"), **f) for f in fault]
+
+
+def sample_state(n, rng, fault=None, onset=0, severity=1.0, shape="ramp"):
     """웨이퍼 n 장의 (숨은) 실제 상태를 만든다.
 
-    fault  : None 또는 FAULTS 의 키. onset 번째 웨이퍼부터 끝까지 선형으로 열화한다.
-    반환   : 길이 n 배열들의 dict. ramp 는 열화 진행도(0~1).
+    fault  : None, FAULTS 의 키 하나, 또는 여러 고장의 목록
+             [dict(name="valve", onset=200, severity=0.5, shape="ramp"|"step"), ...]
+             ramp: onset 부터 끝까지 선형으로 열화, step: onset 에서 한 번에 severity 만큼 변함.
+    반환   : 길이 n 배열들의 dict. ramp 는 가장 많이 진행된 고장의 진행도(0~1), level_<고장> 은 고장별 진행도.
     """
     nom, sg = NOMINAL, SIGMA
     idx = np.arange(n)
-    ramp = np.zeros(n)
-    if fault is not None:
-        if fault not in FAULTS:
-            raise KeyError(fault)
-        ramp = np.clip((idx - onset) / max(n - 1 - onset, 1), 0.0, 1.0) * severity
-    fmax = FAULTS[fault]["max"] if fault else 0.0
-    is_ = lambda name: fault == name  # noqa: E731
+    lv = {k: np.zeros(n) for k in FAULTS}
+    for f in _fault_specs(fault, onset, severity, shape):
+        if f["name"] not in FAULTS:
+            raise KeyError(f["name"])
+        if f["shape"] == "step":
+            prog = (idx >= f["onset"]).astype(float)
+        else:
+            prog = np.clip((idx - f["onset"]) / max(n - 1 - f["onset"], 1), 0.0, 1.0)
+        lv[f["name"]] = lv[f["name"]] + prog * f["severity"]
+    amt = {k: FAULTS[k]["max"] * lv[k] for k in FAULTS}
 
-    open_shift = fmax * ramp if is_("valve") else 0.0
-    open_jit = sg["t_open_ms"] * (1.0 + 2.0 * ramp if is_("valve") else 1.0)   # 열화하면 편차도 커진다
     st = dict(
-        ramp=ramp,
-        t_open_ms=nom["t_open_ms"] + open_shift + rng.normal(0, 1, n) * open_jit,
+        ramp=np.max(np.vstack(list(lv.values()))
+                    , axis=0),
+        t_open_ms=nom["t_open_ms"] + amt["valve"] + rng.normal(0, 1, n) * sg["t_open_ms"] * (1.0 + 2.0 * lv["valve"]),
         t_close_ms=nom["t_close_ms"] + rng.normal(0, sg["t_close_ms"], n),
         T_can=nom["T_can"] + rng.normal(0, sg["T_can"], n),
-        f_fill=1.0 - (fmax * ramp if is_("source") else np.zeros(n)),
-        P_actual=nom["P_total"] * (1.0 - (fmax * ramp if is_("gauge") else 0.0)
-                                   + rng.normal(0, sg["P_total_rel"], n)),
+        f_fill=1.0 - amt["source"],
+        P_actual=nom["P_total"] * (1.0 - amt["gauge"] + rng.normal(0, sg["P_total_rel"], n)),
         Q_actual=nom["Q_carrier"] * (1.0 + rng.normal(0, sg["Q_carrier_rel"], n)),
-        pump_eff=1.0 - (fmax * ramp if is_("pump") else np.zeros(n)),
+        pump_eff=1.0 - amt["pump"],
         T_wafer=nom["T_wafer"] + rng.normal(0, sg["T_wafer"], n),
         edge_drop=np.clip(nom["edge_drop"] + rng.normal(0, sg["edge_drop"], n), 0.0, None),
         AR=nom["AR"] * (1.0 + rng.normal(0, sg["AR_rel"], n)),
         s0=nom["s0"] * np.exp(rng.normal(0, sg["s0_log"], n)),
         q=nom["q"] * (1.0 + rng.normal(0, sg["q_rel"], n)),
     )
+    for k in FAULTS:
+        st[f"level_{k}"] = lv[k]
     return st
 
 
