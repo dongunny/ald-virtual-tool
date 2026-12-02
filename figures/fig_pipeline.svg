@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR','Noto Sans KR',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <style>
+      .box{fill:#f6f6f6;stroke:#c2c2c2;stroke-width:1.2}
+      .new{fill:#e9f2fd;stroke:#257de0;stroke-width:1.4}
+      .t{font-size:17px;font-weight:700;fill:#191919;text-anchor:middle}
+      .s{font-size:13.5px;fill:#555555;text-anchor:middle}
+      .n{font-size:13px;fill:#666666}
+      .ar{stroke:#666666;stroke-width:1.6;fill:none;marker-end:url(#ah)}
+    </style>
+  </defs>
+  <rect width="1200" height="440" fill="#ffffff"/>
+
+  <!-- 입고 웨이퍼 변동 -->
+  <rect class="new" x="790" y="18" width="190" height="62" rx="8"/>
+  <text class="t" x="885" y="44">입고 웨이퍼 변동</text>
+  <text class="s" x="885" y="66">종횡비 · 표면 상태</text>
+  <path class="ar" d="M885,80 L885,128"/>
+
+  <!-- 1행 -->
+  <rect class="box" x="20" y="130" width="170" height="100" rx="8"/>
+  <text class="t" x="105" y="162">레시피</text>
+  <text class="s" x="105" y="187">분압 설정</text>
+  <text class="s" x="105" y="208">펄스 시간 설정</text>
+
+  <rect class="new" x="240" y="130" width="250" height="100" rx="8"/>
+  <text class="t" x="365" y="162">가상 장비 계층</text>
+  <text class="s" x="365" y="187">밸브 응답 · 소스 공급량</text>
+  <text class="s" x="365" y="208">챔버 압력 · 캐리어 유량 · 히터</text>
+
+  <rect class="new" x="540" y="130" width="200" height="100" rx="8"/>
+  <text class="t" x="640" y="162">전달된 노출량</text>
+  <text class="s" x="640" y="187">정상상태 분압 × 실제 열림 시간</text>
+  <text class="s" x="640" y="208">웨이퍼 중심과 가장자리</text>
+
+  <rect class="box" x="790" y="130" width="190" height="100" rx="8"/>
+  <text class="t" x="885" y="162">공정 모델</text>
+  <text class="s" x="885" y="187">홀 안의 Knudsen 확산</text>
+  <text class="s" x="885" y="208">+ 표면 흡착</text>
+
+  <rect class="box" x="1030" y="130" width="150" height="100" rx="8"/>
+  <text class="t" x="1105" y="162">바닥 커버리지</text>
+  <text class="s" x="1105" y="187">규격 0.95 이상</text>
+  <text class="s" x="1105" y="208">전수 계측 불가</text>
+
+  <path class="ar" d="M190,180 L238,180"/>
+  <path class="ar" d="M490,180 L538,180"/>
+  <path class="ar" d="M740,180 L788,180"/>
+  <path class="ar" d="M980,180 L1028,180"/>
+
+  <!-- 2행 -->
+  <path class="ar" d="M365,230 L365,298"/>
+  <rect class="new" x="240" y="300" width="250" height="100" rx="8"/>
+  <text class="t" x="365" y="332">장비 로그</text>
+  <text class="s" x="365" y="357">웨이퍼마다 센서 요약값 10개</text>
+  <text class="s" x="365" y="378">펄스 면적 · 폭, APC 개도 등</text>
+
+  <rect class="new" x="540" y="300" width="200" height="100" rx="8"/>
+  <text class="t" x="640" y="332">이상 감지 · 원인 추정</text>
+  <text class="s" x="640" y="357">관리도, 다변량 감지</text>
+  <text class="s" x="640" y="378">고장별 센서 지문 비교</text>
+
+  <rect class="new" x="790" y="300" width="190" height="100" rx="8"/>
+  <text class="t" x="885" y="332">조치 판단</text>
+  <text class="s" x="885" y="357">점검할 부품 지목</text>
+  <text class="s" x="885" y="378">생산 유지 · PM 예약</text>
+
+  <path class="ar" d="M490,350 L538,350"/>
+  <path class="ar" d="M740,350 L788,350"/>
+
+  <text class="n" x="1005" y="340">불량이 나오기 전에</text>
+  <text class="n" x="1005" y="360">로그로 먼저 알아챈다</text>
+
+  <!-- 범례 -->
+  <rect class="new" x="20" y="316" width="18" height="18" rx="4"/>
+  <text class="n" x="46" y="330">이 프로젝트에서 더한 부분</text>
+  <rect class="box" x="20" y="346" width="18" height="18" rx="4"/>
+  <text class="n" x="46" y="360">경진대회에서 만든 부분</text>
+  <text class="n" x="20" y="424">모델 기반 가상 데이터 (실측 아님)</text>
+</svg>

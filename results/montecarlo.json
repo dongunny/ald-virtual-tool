@@ -1,0 +1,161 @@
+{
+  "note": "모델 기반 가상 데이터 (실측 아님)",
+  "n_wafer": 40000,
+  "spec": 0.95,
+  "target": {
+    "AR": 80.0,
+    "d_nm": 100.0,
+    "s0": 0.001,
+    "q": 4e+18
+  },
+  "required_exposure_nominal_Pa_s": 3.557533638659787,
+  "sigma_assumed": {
+    "t_open_ms": 0.7,
+    "t_close_ms": 0.7,
+    "T_can": 0.1,
+    "P_total_rel": 0.004,
+    "Q_carrier_rel": 0.004,
+    "T_wafer": 1.5,
+    "edge_drop": 0.01,
+    "AR_rel": 0.02,
+    "s0_log": 0.1,
+    "q_rel": 0.02
+  },
+  "required_margin": {
+    "10Pa": {
+      "cpk_1.00": 0.2,
+      "cpk_1.33": 0.26
+    },
+    "20Pa": {
+      "cpk_1.00": 0.22,
+      "cpk_1.33": 0.27
+    },
+    "40Pa": {
+      "cpk_1.00": 0.25,
+      "cpk_1.33": 0.3
+    }
+  },
+  "recipes": {
+    "R0 최소 노출 (20 Pa)": {
+      "p_Pa": 20.0,
+      "t_ms": 177.87668193298936,
+      "nominal_margin": 0.0,
+      "fail_rate": 0.902775,
+      "cpk": -0.4333514828847197,
+      "mean": -0.05960970982622863,
+      "sigma": 0.04585170250979698,
+      "margin_skew": 0.04145073397420717,
+      "margin_excess_kurtosis": 0.028090362846594275,
+      "coverage_p0135": 0.8008857523017828,
+      "coverage_median": 0.9136440802222648,
+      "coverage_fail_rate_direct": 0.9041,
+      "coverage_ppk_percentile": -0.32242336728665905,
+      "coverage_cpk_normal": -0.41145227513375593
+    },
+    "R1 +10 % (20 Pa)": {
+      "p_Pa": 20.0,
+      "t_ms": 195.6643501262883,
+      "nominal_margin": 0.1,
+      "fail_rate": 0.199525,
+      "cpk": 0.2790185829350484,
+      "mean": 0.03832934417401909,
+      "sigma": 0.0457906707274065,
+      "margin_skew": 0.04149642413346727,
+      "margin_excess_kurtosis": 0.028302273443567394,
+      "coverage_p0135": 0.8915150446059172,
+      "coverage_median": 0.9667897111451242,
+      "coverage_fail_rate_direct": 0.1998,
+      "coverage_ppk_percentile": 0.22304597173312382,
+      "coverage_cpk_normal": 0.2546868465092402
+    },
+    "R2 권장 마진 (20 Pa)": {
+      "p_Pa": 20.0,
+      "t_ms": 225.90338605489652,
+      "nominal_margin": 0.27,
+      "fail_rate": 0.0,
+      "cpk": 1.352784806968943,
+      "mean": 0.1855438079071304,
+      "sigma": 0.04571897588620934,
+      "margin_skew": 0.04153035978375174,
+      "margin_excess_kurtosis": 0.028538725078811833,
+      "coverage_p0135": 0.9710328926815783,
+      "coverage_median": 0.9951011962113632,
+      "coverage_fail_rate_direct": 0.0,
+      "coverage_ppk_percentile": 1.873883473155883,
+      "coverage_cpk_normal": 3.336735995812748
+    },
+    "R3 같은 노출량, 고압·단펄스 (40 Pa)": {
+      "p_Pa": 40.0,
+      "t_ms": 112.95169302744826,
+      "nominal_margin": 0.27,
+      "fail_rate": 7.5e-05,
+      "cpk": 1.168463737272324,
+      "mean": 0.1626165060419315,
+      "sigma": 0.04639040158876915,
+      "margin_skew": 0.04071593872910844,
+      "margin_excess_kurtosis": 0.025972256556398676,
+      "coverage_p0135": 0.9620096596489863,
+      "coverage_median": 0.9931439383665497,
+      "coverage_fail_rate_direct": 0.0001,
+      "coverage_ppk_percentile": 1.3857375260860476,
+      "coverage_cpk_normal": 2.4084542264254476
+    },
+    "R4 같은 노출량, 저압·장펄스 (10 Pa)": {
+      "p_Pa": 10.0,
+      "t_ms": 451.80677210979303,
+      "nominal_margin": 0.27,
+      "fail_rate": 0.0,
+      "cpk": 1.4397938915669617,
+      "mean": 0.19680546445910302,
+      "sigma": 0.04556334199679904,
+      "margin_skew": 0.04144141016357568,
+      "margin_excess_kurtosis": 0.028971976245951936,
+      "coverage_p0135": 0.974568835513269,
+      "coverage_median": 0.9958455960538026,
+      "coverage_fail_rate_direct": 0.0,
+      "coverage_ppk_percentile": 2.154726325300499,
+      "coverage_cpk_normal": 3.891392988616681
+    }
+  },
+  "recommended_margin": 0.27,
+  "budget": {
+    "recipe": {
+      "p_Pa": 20.0,
+      "t_ms": 225.90338605489652
+    },
+    "variance_share": {
+      "입고 구조 종횡비": 0.45135135352909755,
+      "부착계수": 0.25613887267297547,
+      "사이트 밀도": 0.19068901912183372,
+      "웨이퍼 온도": 0.001114825775906338,
+      "가장자리 분압 저하": 0.05095575082438334,
+      "밸브 타이밍": 0.009556482479345773,
+      "소스 온도(증기압)": 0.014996045985280817,
+      "챔버 압력": 0.007657681995277331,
+      "캐리어 유량": 0.007632280582710447
+    },
+    "variance_sum_over_total": 0.9900923129668108,
+    "sigma_total": 0.04571840439543892,
+    "shift_valve": -0.022392961506857822,
+    "shift_edge": -0.03054366846278599,
+    "shift_required": -0.0004473679945415151,
+    "mean_margin": 0.1855438079071304,
+    "nominal_log_margin": 0.23901690047049992
+  },
+  "valve_shift_by_pressure": {
+    "10Pa": -0.011131304954885218,
+    "20Pa": -0.022392961506857822,
+    "40Pa": -0.04532026337205673
+  },
+  "pulse_example": {
+    "t_set_ms": 225.90338605489652,
+    "area_normal_Pa_s": 4.417997938357876,
+    "area_slow_Pa_s": 3.817997938519988
+  },
+  "window_margin_for_0.1pct_fail": {
+    "50ms": 0.345,
+    "100ms": 0.25,
+    "200ms": 0.20916666666666667,
+    "500ms": 0.19124999999999998
+  }
+}

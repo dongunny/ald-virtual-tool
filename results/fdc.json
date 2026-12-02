@@ -1,0 +1,459 @@
+{
+  "note": "모델 기반 가상 데이터 (실측 아님)",
+  "recipe": {
+    "p_Pa": 20.0,
+    "t_ms": 225.90338605489652,
+    "nominal_margin": 0.27
+  },
+  "n_wafer": 1000,
+  "onset": 200,
+  "n_rep": 30,
+  "lambda": 0.1,
+  "faults": {
+    "valve": {
+      "label": "ALD 밸브 응답 지연",
+      "max": 60.0,
+      "unit": "ms 열림 응답 증가"
+    },
+    "source": {
+      "label": "소스 공급 저하 (잔량 감소)",
+      "max": 0.3,
+      "unit": "공급량 감소 비율"
+    },
+    "gauge": {
+      "label": "압력 게이지 영점 드리프트",
+      "max": 0.3,
+      "unit": "실제 압력 저하 비율"
+    },
+    "pump": {
+      "label": "펌프 배기 성능 저하",
+      "max": 0.3,
+      "unit": "배기 속도 저하 비율"
+    }
+  },
+  "calibration": {
+    "n_healthy": 200000,
+    "target_false_runs_per_wafer": 0.0001,
+    "shewhart": {
+      "threshold": 2.0431646059085478,
+      "false_runs": 20
+    },
+    "ewma": {
+      "threshold": 0.7859794225638085,
+      "false_runs": 20
+    },
+    "mewma": {
+      "threshold": 30.426120932823093,
+      "false_runs": 20
+    },
+    "iforest": {
+      "threshold": 0.518795207805462,
+      "false_runs": 20
+    }
+  },
+  "detection": {
+    "healthy": {
+      "first_fail_median": null,
+      "runs_with_fail": 0,
+      "methods": {
+        "shewhart": {
+          "false_before_onset": 0,
+          "detected": 1,
+          "det_median": 357.0,
+          "det_q25": 357.0,
+          "det_q75": 357.0,
+          "lead_median": null,
+          "lead_min": null,
+          "alarm_before_fail": 0,
+          "n_lead": 0,
+          "loss_at_det_median": 0.006584158354372771
+        },
+        "ewma": {
+          "false_before_onset": 0,
+          "detected": 2,
+          "det_median": 634.0,
+          "det_q25": 481.0,
+          "det_q75": 787.0,
+          "lead_median": null,
+          "lead_min": null,
+          "alarm_before_fail": 0,
+          "n_lead": 0,
+          "loss_at_det_median": 0.0039664762972936255
+        },
+        "mewma": {
+          "false_before_onset": 0,
+          "detected": 1,
+          "det_median": 383.0,
+          "det_q25": 383.0,
+          "det_q75": 383.0,
+          "lead_median": null,
+          "lead_min": null,
+          "alarm_before_fail": 0,
+          "n_lead": 0,
+          "loss_at_det_median": 0.0042048694797355065
+        },
+        "iforest": {
+          "false_before_onset": 1,
+          "detected": 1,
+          "det_median": 629.0,
+          "det_q25": 629.0,
+          "det_q75": 629.0,
+          "lead_median": null,
+          "lead_min": null,
+          "alarm_before_fail": 0,
+          "n_lead": 0,
+          "loss_at_det_median": -0.0021745007712702714
+        }
+      }
+    },
+    "valve": {
+      "first_fail_median": 447.5,
+      "runs_with_fail": 30,
+      "methods": {
+        "shewhart": {
+          "false_before_onset": 0,
+          "detected": 30,
+          "det_median": 252.0,
+          "det_q25": 243.0,
+          "det_q75": 257.75,
+          "lead_median": 201.0,
+          "lead_min": 41.0,
+          "alarm_before_fail": 30,
+          "n_lead": 30,
+          "loss_at_det_median": 0.02161878440185634
+        },
+        "ewma": {
+          "false_before_onset": 0,
+          "detected": 30,
+          "det_median": 230.5,
+          "det_q25": 226.25,
+          "det_q75": 236.75,
+          "lead_median": 216.5,
+          "lead_min": 64.0,
+          "alarm_before_fail": 30,
+          "n_lead": 30,
+          "loss_at_det_median": 0.014073503446046987
+        },
+        "mewma": {
+          "false_before_onset": 1,
+          "detected": 29,
+          "det_median": 220.0,
+          "det_q25": 217.0,
+          "det_q75": 222.0,
+          "lead_median": 227.0,
+          "lead_min": 74.0,
+          "alarm_before_fail": 29,
+          "n_lead": 29,
+          "loss_at_det_median": 0.008098408496326015
+        },
+        "iforest": {
+          "false_before_onset": 0,
+          "detected": 30,
+          "det_median": 232.5,
+          "det_q25": 228.25,
+          "det_q75": 238.0,
+          "lead_median": 215.0,
+          "lead_min": 59.0,
+          "alarm_before_fail": 30,
+          "n_lead": 30,
+          "loss_at_det_median": 0.013619271200716009
+        }
+      },
+      "loss_at_first_fail_median": 0.0859201866972438
+    },
+    "source": {
+      "first_fail_median": 423.5,
+      "runs_with_fail": 30,
+      "methods": {
+        "shewhart": {
+          "false_before_onset": 0,
+          "detected": 30,
+          "det_median": 254.0,
+          "det_q25": 242.75,
+          "det_q75": 258.75,
+          "lead_median": 177.5,
+          "lead_min": 58.0,
+          "alarm_before_fail": 30,
+          "n_lead": 30,
+          "loss_at_det_median": 0.02344647945215573
+        },
+        "ewma": {
+          "false_before_onset": 0,
+          "detected": 30,
+          "det_median": 229.0,
+          "det_q25": 225.0,
+          "det_q75": 233.5,
+          "lead_median": 199.0,
+          "lead_min": 73.0,
+          "alarm_before_fail": 30,
+          "n_lead": 30,
+          "loss_at_det_median": 0.012998757603317007
+        },
+        "mewma": {
+          "false_before_onset": 0,
+          "detected": 30,
+          "det_median": 220.0,
+          "det_q25": 217.25,
+          "det_q75": 222.0,
+          "lead_median": 203.5,
+          "lead_min": 80.0,
+          "alarm_before_fail": 30,
+          "n_lead": 30,
+          "loss_at_det_median": 0.009731069450731994
+        },
+        "iforest": {
+          "false_before_onset": 1,
+          "detected": 29,
+          "det_median": 267.0,
+          "det_q25": 260.0,
+          "det_q75": 275.0,
+          "lead_median": 160.0,
+          "lead_min": 52.0,
+          "alarm_before_fail": 29,
+          "n_lead": 29,
+          "loss_at_det_median": 0.029019159173886033
+        }
+      },
+      "loss_at_first_fail_median": 0.08292430343951294
+    },
+    "gauge": {
+      "first_fail_median": 428.0,
+      "runs_with_fail": 30,
+      "methods": {
+        "shewhart": {
+          "false_before_onset": 0,
+          "detected": 30,
+          "det_median": 249.0,
+          "det_q25": 241.75,
+          "det_q75": 256.0,
+          "lead_median": 177.0,
+          "lead_min": 6.0,
+          "alarm_before_fail": 30,
+          "n_lead": 30,
+          "loss_at_det_median": 0.02088901678632583
+        },
+        "ewma": {
+          "false_before_onset": 0,
+          "detected": 30,
+          "det_median": 231.0,
+          "det_q25": 227.25,
+          "det_q75": 232.75,
+          "lead_median": 197.0,
+          "lead_min": 35.0,
+          "alarm_before_fail": 30,
+          "n_lead": 30,
+          "loss_at_det_median": 0.014313913170478554
+        },
+        "mewma": {
+          "false_before_onset": 0,
+          "detected": 30,
+          "det_median": 221.0,
+          "det_q25": 218.0,
+          "det_q75": 223.0,
+          "lead_median": 209.5,
+          "lead_min": 55.0,
+          "alarm_before_fail": 30,
+          "n_lead": 30,
+          "loss_at_det_median": 0.00875532387932762
+        },
+        "iforest": {
+          "false_before_onset": 0,
+          "detected": 30,
+          "det_median": 247.0,
+          "det_q25": 239.25,
+          "det_q75": 252.75,
+          "lead_median": 178.0,
+          "lead_min": 17.0,
+          "alarm_before_fail": 30,
+          "n_lead": 30,
+          "loss_at_det_median": 0.01938690991804804
+        }
+      },
+      "loss_at_first_fail_median": 0.0831626036164162
+    },
+    "pump": {
+      "first_fail_median": null,
+      "runs_with_fail": 0,
+      "methods": {
+        "shewhart": {
+          "false_before_onset": 1,
+          "detected": 2,
+          "det_median": 804.5,
+          "det_q25": 789.75,
+          "det_q75": 819.25,
+          "lead_median": null,
+          "lead_min": null,
+          "alarm_before_fail": 0,
+          "n_lead": 0,
+          "loss_at_det_median": 0.0017324326281195845
+        },
+        "ewma": {
+          "false_before_onset": 0,
+          "detected": 3,
+          "det_median": 881.0,
+          "det_q25": 649.5,
+          "det_q75": 894.0,
+          "lead_median": null,
+          "lead_min": null,
+          "alarm_before_fail": 0,
+          "n_lead": 0,
+          "loss_at_det_median": -0.001094682722762419
+        },
+        "mewma": {
+          "false_before_onset": 0,
+          "detected": 30,
+          "det_median": 223.0,
+          "det_q25": 221.0,
+          "det_q75": 225.0,
+          "lead_median": null,
+          "lead_min": null,
+          "alarm_before_fail": 0,
+          "n_lead": 0,
+          "loss_at_det_median": 0.0003186801089126945
+        },
+        "iforest": {
+          "false_before_onset": 2,
+          "detected": 25,
+          "det_median": 419.0,
+          "det_q25": 331.0,
+          "det_q75": 596.0,
+          "lead_median": null,
+          "lead_min": null,
+          "alarm_before_fail": 0,
+          "n_lead": 0,
+          "loss_at_det_median": 0.0009560517254858403
+        }
+      }
+    }
+  },
+  "diagnosis": {
+    "lag_0": {
+      "accuracy": 0.8983050847457628,
+      "n_test": 59,
+      "confusion": {
+        "valve": {
+          "valve": 14,
+          "source": 0,
+          "gauge": 0,
+          "pump": 0
+        },
+        "source": {
+          "valve": 3,
+          "source": 12,
+          "gauge": 0,
+          "pump": 0
+        },
+        "gauge": {
+          "valve": 0,
+          "source": 0,
+          "gauge": 15,
+          "pump": 0
+        },
+        "pump": {
+          "valve": 0,
+          "source": 0,
+          "gauge": 3,
+          "pump": 12
+        }
+      }
+    },
+    "lag_50": {
+      "accuracy": 1.0,
+      "n_test": 59,
+      "confusion": {
+        "valve": {
+          "valve": 14,
+          "source": 0,
+          "gauge": 0,
+          "pump": 0
+        },
+        "source": {
+          "valve": 0,
+          "source": 15,
+          "gauge": 0,
+          "pump": 0
+        },
+        "gauge": {
+          "valve": 0,
+          "source": 0,
+          "gauge": 15,
+          "pump": 0
+        },
+        "pump": {
+          "valve": 0,
+          "source": 0,
+          "gauge": 0,
+          "pump": 15
+        }
+      }
+    }
+  },
+  "signature_sigma_at_det_plus_50": {
+    "valve": {
+      "valve_open_ms": 26.91857724915696,
+      "pulse_width_ms": -19.076582020683684,
+      "pulse_peak_Pa": 0.015925768259424662,
+      "pulse_area_Pa_s": -8.889154046734161,
+      "chamber_P_Pa": 0.5146585052783863,
+      "apc_pos_pct": 0.02968390192765031,
+      "canister_T_C": 0.0637614021342078,
+      "carrier_sccm": -0.021743271034070966,
+      "heater_T_C": -0.06608800661856139,
+      "heater_pwr_pct": -0.0007769566655130559
+    },
+    "source": {
+      "valve_open_ms": -0.3704880648101099,
+      "pulse_width_ms": 0.3646643589174738,
+      "pulse_peak_Pa": -11.318837828256806,
+      "pulse_area_Pa_s": -9.971004688093448,
+      "chamber_P_Pa": -0.1699407155266948,
+      "apc_pos_pct": 0.11180429273464527,
+      "canister_T_C": -0.2158449152270392,
+      "carrier_sccm": 0.006963699688498596,
+      "heater_T_C": 0.036460210872947964,
+      "heater_pwr_pct": -0.12144858523405092
+    },
+    "gauge": {
+      "valve_open_ms": -0.19629107883046498,
+      "pulse_width_ms": -0.013537134047896984,
+      "pulse_peak_Pa": -11.322177950581391,
+      "pulse_area_Pa_s": -10.050830070029146,
+      "chamber_P_Pa": 0.13713832201347367,
+      "apc_pos_pct": 13.94643940126161,
+      "canister_T_C": -0.1955998000502546,
+      "carrier_sccm": -0.3057903507610174,
+      "heater_T_C": 0.1648453457280475,
+      "heater_pwr_pct": 0.09205373244938017
+    },
+    "pump": {
+      "valve_open_ms": -0.11030983057807957,
+      "pulse_width_ms": 0.19883692074609746,
+      "pulse_peak_Pa": -0.016058342069443666,
+      "pulse_area_Pa_s": -0.22850538245317872,
+      "chamber_P_Pa": 0.6148730238001218,
+      "apc_pos_pct": 15.036734752693848,
+      "canister_T_C": -0.1728101411911901,
+      "carrier_sccm": 0.057192804241408685,
+      "heater_T_C": -0.27843925600911384,
+      "heater_pwr_pct": -0.42486002700603487
+    }
+  },
+  "virtual_metrology": {
+    "log_only": {
+      "rmse": 0.018573741716674537,
+      "r2": 0.8545680043021514,
+      "fail_recall": 0.8863893510815308,
+      "fail_precision": 0.8698321468225458,
+      "n_test": 60000,
+      "n_fail_test": 15025
+    },
+    "log_plus_AR": {
+      "rmse": 0.013282367983193023,
+      "r2": 0.9256275350278955,
+      "fail_recall": 0.9166722129783694,
+      "fail_precision": 0.9017284273929553,
+      "n_test": 60000,
+      "n_fail_test": 15025
+    }
+  }
+}
